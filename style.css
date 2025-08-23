@@ -1,223 +1,281 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Consolas&display=swap');
 
-.container {
-    display: flex; /* Makes the boxes appear side by side */
-    justify-content: space-between; /* Adds space between the boxes */
-    width: 100%; /* Ensures the container spans the full width */
+/* --- General & Smooth Scroll --- */
+html {
+    scroll-behavior: smooth;
 }
 
-#box1, #box2, #box3 {
-    color:whitesmoke;
-    width: 280px;
-    height: 280px;
-    font-size: 22px;
-    margin: 5px; /* Adds some spacing */
-    margin-top: -100px;
-    background-color: rgba(0, 128, 0, 0); /* Makes background green */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-hr {
-    border: 0; /* Remove default border */
-    height: 2px; /* Thickness of the line */
-    background: #ffffff; /* Color of the line */
-    margin: 20px 0; /* Space above and below the line */
+body {
+    background-color: #000000;
+    color: white;
+    font-family: 'Poppins', sans-serif;
 }
 
-button {
+/* --- Hero Section Layout --- */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('Images/introBanner.jpeg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    padding: 20px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Overlays */
+.hero-section::before, .hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+}
+.hero-section::before {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 10%, rgba(255, 255, 255, 0.13) 60%, rgba(255, 255, 255, 0.04) 70%);
+    z-index: 1;
+}
+.hero-section::after {
+    background-color: rgba(0, 0, 0, 0.596); 
+    z-index: 2;
+}
+
+/* --- Hero Content Wrapper --- */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 3;
+    max-width: 800px;
+    width: 90%;
+}
+
+/* --- Decorative Images --- */
+.sparkle-img1, .sparkle-img2 {
+    position: absolute;
+    width: clamp(100px, 15vw, 200px);
+    z-index: 3;
+    user-select: none;
+}
+.sparkle-img1 { top: 50%; left: 15%; transform: translate(-50%, -50%); }
+.sparkle-img2 { top: 25%; right: 5%; transform: translate(0, -50%); }
+
+.scroll-anim {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55px;
+    z-index: 3;
+}
+
+/* --- Responsive Text Styles --- */
+.text5 { font-size: clamp(1.8rem, 4vw, 3.1rem); font-family: "Consolas", sans-serif; }
+.text4 { font-size: clamp(2.5rem, 6vw, 4.7rem); margin: 10px 0; }
+.text3 { font-size: clamp(1.2rem, 3vw, 1.8rem); font-family: "Consolas", sans-serif; color: rgb(223, 223, 223); }
+.text2 { font-family: "Consolas", sans-serif; font-size: clamp(0.9rem, 1.5vw, 1rem); max-width: 500px; margin: 20px 0; color: rgb(212, 209, 209); line-height: 1.6; }
+
+/* --- Button Styles --- */
+.hero-content button {
     background-color: #0080ff20;
     color: white;
     font-family: "Arial", sans-serif;
     font-size: 16px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    outline: 3px solid #007fff;
+    margin-top: 25px;
+}
+.hero-content button:hover {
+    background-color: #29588a75;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+/* --- About Me Section Styles --- */
+.about-section {
+    background-color: #111;
+    padding: 100px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+    align-items: center;
+    max-width: 1000px;
+}
+.about-photo {
+    width: 250px;
+    height: 250px;
+    background-color: #222;
+    border-radius: 50%;
+    border: 5px solid #00aaff;
+}
+
+/* --- THIS IS THE NEW RULE --- */
+.about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents the image from stretching */
+    border-radius: 50%; /* Makes the image itself a circle */
+}
+
+.about-text h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 20px;
+    color: #fff;
+}
+.about-text p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #b3b3b3;
+    margin-bottom: 30px;
+}
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.skills-list span {
+    background-color: #222;
+    color: #00aaff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-family: "Consolas", sans-serif;
+    font-size: 0.9rem;
+}
+
+/* --- Projects Section --- */
+.projects-section {
+    padding: 100px 5%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.projects-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 50px;
+}
+
+/* --- Project Grid Styles --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: center;
+}
+.project-card {
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    max-width: 600px; 
+    justify-self: center;
+}
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(4, 132, 218, 0.3);
+}
+.project-image {
+    width: 100%;
+    height: auto; 
+    background-color: #111;
+}
+.project-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+.project-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; 
+}
+.project-title {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: #00aaff;
+}
+.project-description {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #b3b3b3;
+}
+.project-card button {
+    background-color: #00aaff;
+    color: #000000;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 15px;
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Adds a shadow effect */
-    margin-top: 240px; /* Moves the button 20px down */
-    margin-left: 610px; 
-    outline: 3px solid #007fff;
-    position: absolute; 
-    z-index: 4; 
-    top: 45%;
-    left: 100px; 
-    transform: translateY(-50%); 
+    align-self: flex-start;
+    margin-top: 20px;
+}
+.project-card button:hover {
+    background-color: #ffffff;
 }
 
-button:hover {
-    background-color: #29588a75;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Darker shadow on hover */
+/* --- Scroll Animation Classes --- */
+.hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+.show {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.combined-bg {
-    position: relative;
-    margin-top: -8px;
-    margin-left: -10px;
-    width: 100%; 
-    height: 560px; 
-    background-image: url('Images/introBanner.jpeg'); /* Replace with your image URL */
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    margin: 10;
-    padding: 5;
-}
-
-/* Gradient overlay (below) */
-.combined-bg::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 10%, rgba(255, 255, 255, 0.13) 60%, rgba(255, 255, 255, 0.04) 70%);
-    height: 100%;
-    z-index: 1; /* Below text */
-}
-
-/* Dark overlay (above gradient but below text) */
-.combined-bg::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.596); 
-    z-index: 2; /* Below text but above gradient */
-}
-
-.foreground-img1 {
-    position: absolute;
-    margin-left: 300px;
-    margin-top: 350px;
-    transform: translate(-50%, -50%); /* Center it */
-    width: 200px; /* Adjust size */
-    z-index: 3; /* Higher than overlays */
-}
-
-.foreground-img2 {
-    position: absolute;
-    margin-left: 1190px;
-    margin-top: 180px;
-    transform: translate(-50%, -50%); /* Center it */
-    width: 200px; /* Adjust size */
-    z-index: 3; /* Higher than overlays */
-}
-
-.foreground-img3 {
-    position: absolute;
-    margin-left: 755px;
-    margin-top: 680px;
-    transform: translate(-50%, -50%); /* Center it */
-    width: 55px; /* Adjust size */
-    z-index: 3; /* Higher than overlays */
-}
-
-/* Text styles with higher z-index */
-.text5, .text4,.text3, .text2 {
-    user-select: none;
-    position: absolute;
-    transform: translate(-50%, -50%);
-    font-weight: bold;
-    display: block;
-    z-index: 3; /* Ensures text is above both overlays */
-}
-
-.text5 {
-    font-size: 50px;
-    text-indent: 120px;
-    margin-top: 190px;
-    margin-left: 386px;
-    font-family: "Consolas", sans-serif;
-    color: white; 
-}
-
-.text4 {
-    font-size: 75px;
-    margin-top: 270px;
-    margin-left: 780px;
-    font-family: 'Poppins', sans-serif;
-    color: white;
-    white-space: nowrap; /* Prevents text from breaking into a new line */
-}
-
-.text3 {
-    font-size: 30px;
-    text-indent: 120px;
-    margin-top: 340px;
-    margin-left: 700px;
-    font-family: "Consolas", sans-serif;
-    color: white; 
-    white-space: nowrap;
-}
-
-.text2{
-    font-family: "Consolas", sans-serif;
-    font-size: 15px;
-    text-align: center; /* Ensures text starts from the left */
-    display: block;
-    max-width: 500px; /* Restricts the width for wrapping */
-    word-wrap: break-word; /* Handles long words */
-    white-space: normal; /* Allows text to wrap */
-    margin-top: 410px;
-    margin-left: 760px; /* Moves the text to the right */
-    color: rgb(212, 209, 209); 
-}
-
-.text1 {
-    font-size: 80px;
-    margin-top: 250px;
-    margin-left: 500px;
-    word-wrap: break-word; /* Handles long words */
-    white-space: normal; /* Allows text to wrap */
-    font-family: 'Poppins', sans-serif;
-    color: white; 
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-.Econtainer {
-    width: 246px;
-    overflow: hidden;
-    position: absolute;
-    top: 70%;    
-    left: 52%;  
-    transform: translate(-50%, -50%); 
-}
-.Econtainer .text{
-    position: relative;
-    color: #ffffff;
-    font-size: 30px;
-    font-weight: 600;
-}
-.container .text.first-text{
-    color: #ffffff;
-}
-.text.sec-text:before{
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    background-color: #000000;
-    border-left: 2px solid #4070F4;
-    animation: animate 4s steps(12) infinite;
-}
-@keyframes animate{
-    40%, 60%{
-        left: calc(100% + 4px);
+/* --- MEDIA QUERIES --- */
+@media (max-width: 768px) {
+    .sparkle-img1, .sparkle-img2 { display: none; }
+    .hero-content { width: 100%; }
+    .text4 { line-height: 1.2; }
+    /* About Me responsive styles */
+    .about-content {
+        grid-template-columns: 1fr; /* Stack photo and text on top of each other */
+        text-align: center;
     }
-    100%{
-        left: 0%;
+    .about-photo {
+        margin: 0 auto 30px auto; /* Center the photo and add space below */
+        width: 200px;
+        height: 200px;
+    }
+    .skills-list {
+        justify-content: center; /* Center the skill tags */
     }
 }

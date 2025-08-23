@@ -1,74 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>Web Portfolio - Anthony</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Anthony Torres</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="favicon" href="Images/favicon.png">
     </head>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="favicon" href="Images/favicon.png">
-    <body style="background-color: #000000;">
-    <div>
-        <div class="combined-bg">
-            <img src="Images/sparkle.png" alt="Foreground Image" class="foreground-img1" draggable="false">
-            <img src="Images/sparkle.png" alt="Foreground Image" class="foreground-img2" draggable="false">
-            <div class="text5">Hi.</div>
-            <div class="text4">I'm Anthony Torres.</div>
-            <div class="text3">Studying Software Engineering</div>
-            <div class="text2">I’m currently studying Software Engineering at UPRM with a 
-                strong interest in software development, machine learning, and game development. I’m driven by the 
-                idea of building tools that not only help others but also create an enjoyable and engaging experience.
-            </div> 
-            <button onclick="window.open('AT-Resume.pdf', '_self')">Résumé</button>
+    <body>
+
+        <div class="hero-section">
+            <img src="Images/sparkle.png" alt="Decorative sparkle" class="sparkle-img1" draggable="false">
+            <img src="Images/sparkle.png" alt="Decorative sparkle" class="sparkle-img2" draggable="false">
+
+            <div class="hero-content">
+                <div class="text5">Hi.</div>
+                <div class="text4">I'm Anthony Torres.</div>
+                <div class="text3">Studying Software Engineering</div>
+                <div class="text2">
+                    I’m currently studying Software Engineering at UPRM with a 
+                    strong interest in software development, machine learning, and game development. I’m driven by the 
+                    idea of building tools that not only help others but also create an enjoyable and engaging experience.
+                </div> 
+                <button onclick="window.open('ATV-Resume.pdf', '_blank')">Résumé</button>
+            </div>
+            
+            <img src="Images/ScrollAnim.gif" alt="Scroll down animation" class="scroll-anim" draggable="false">
+        </div>
+
+        <div class="about-section">
+            <div class="about-content hidden">
+            <div class="about-photo">
+                <img src="Images/selfPotrait.jpeg" alt="A photo of Anthony Torres">
+            </div>
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <p>
+                        I'm a passionate Software Engineering student with a love for creating intuitive and powerful applications. My main interests lie in full-stack development and game design, where I can blend technical challenges with creative solutions. I'm always eager to learn new technologies and collaborate on exciting projects.
+                    </p>
+                    <div class="skills-list">
+                        <span>Unity</span>
+                        <span>C#</span>
+                        <span>JavaScript</span>
+                        <span>HTML & CSS</span>
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="projects-section">
+            <div class="projects-title hidden">My projects</div>
+
+            <div class="project-grid">
+                <div class="project-card hidden">
+                    <div class="project-image">
+                        <img src="Images/Logos/HotdogManiaLogo.png" alt="Hotdog Mania Logo">
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Hotdog Mania</h3>
+                        <p class="project-description">Hotdog Mania is a personal project developed in Unity using C#. It initially started as a small project to see how quickly
+                             I could develop a game with a limited scope, and it has now grown to a project with a small team of three people. 
+                             In this fast-paced and quirky game, players take control of an energetic green chicken on a mission to collect as many hotdogs as possible.
+                              The game is now available in itch.io and is currently on early access on the Google Play Store.
+                        </p>
+                            <button onclick="window.open('https://lecapn.itch.io/hotdog-mania', '_blank')">Play Now!</button>
+                    </div>
+                </div>
+            </div>
         </div>
         
-        <div>
-            <div class="text4">My projects</div>
-        </div>
-    
+        <script>
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            });
+            const hiddenElements = document.querySelectorAll('.hidden');
+            hiddenElements.forEach((el) => observer.observe(el));
+        </script>
 
-    <!-- <
-                 <img src="Images/ScrollAnim.gif" alt="Foreground Image" class="foreground-img3" draggable="false">
-        <div class="text1">My Expertise.</div>
-
-        div class="container">
-            <div id="box1">  </div>
-            <div id="box2">Lorem ipsum dolor sit amet consectetur adipisicing elit. 
-                Dolore sapiente perspiciatis quis officiis repellat eum nam reiciendis 
-                pariatur iste, dolores nihil cupiditate debitis laudantium consectetur at 
-                accusamus voluptatem nobis architecto!</div>
-            <div id="box3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Id, 
-                repudiandae! Reiciendis magnam omnis, neque laborum odit tenetur dolorem veritatis 
-                corporis saepe asperiores, incidunt mollitia perferendis nemo temporibus excepturi 
-                assumenda non!</div> -->
-        </div>
-    </div>
     </body>
-    
-    <script>
-        const text = document.querySelector(".sec-text");
-        const textLoad = () => {
-            if (!text) return; // Check if the element exists
-            setTimeout(() => {
-                text.textContent = "student...";
-            }, 0);
-            setTimeout(() => {
-                text.textContent = "creator...";
-            }, 4000);
-            setTimeout(() => {
-                text.textContent = "doer...";
-            }, 8000);
-            setTimeout(() => {
-                text.textContent = "coder...";
-            }, 12000);
-        };
-    
-        textLoad();
-        setInterval(textLoad, 16000); // Repeat every 16 seconds
-    </script>
-
-    <!-- <div class="Econtainer">
-        <span class="text first-text">I'm a</span>
-        <span class="text sec-text"> </span>
-    </div> -->
-
 </html>
-
