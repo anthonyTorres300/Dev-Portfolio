@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const github = "https://github.com/anthonyTorres300";
@@ -110,25 +109,6 @@ const highlights = [
   },
 ];
 
-function Penguin({
-  spot,
-  children,
-}: {
-  spot: "portrait" | "projects" | "footer";
-  children: ReactNode;
-}) {
-  return (
-    <details className={`penguin penguin--${spot}`} name="portfolio-penguin">
-      <summary aria-label="Reveal a penguin surprise">
-        <span className="penguin-mascot" aria-hidden="true">
-          <span className="penguin-face" />
-        </span>
-      </summary>
-      <p className="penguin-note">{children}</p>
-    </details>
-  );
-}
-
 export default function Portfolio() {
   return (
     <>
@@ -146,34 +126,37 @@ export default function Portfolio() {
       </header>
 
       <main id="main">
-        <section className="container hero" aria-labelledby="name">
-          <div className="hero-copy">
-            <p className="eyebrow">Software engineering student · UPR Mayagüez</p>
-            <h1 id="name">Anthony<br />Torres<span aria-hidden="true">.</span></h1>
-            <p className="intro">I build full-stack tools, write software that makes data easier to trust, and still make games in Unity.</p>
-            <div className="hero-links">
-              <a className="action action-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-              <a className="action action-secondary" href={`${basePath}/ATV-Resume.pdf`}>Résumé <span aria-hidden="true">↗</span></a>
+        <section className="hero-band" aria-labelledby="name">
+          <div className="container hero">
+            <div className="hero-copy">
+              <p className="eyebrow">Software engineering student · UPR Mayagüez</p>
+              <h1 id="name" aria-label="Anthony Torres">
+                <span className="title-cutout">Anthony</span>{" "}
+                <span className="title-cutout">Torres<span className="title-period" aria-hidden="true">.</span></span>
+              </h1>
+              <p className="intro">I build full-stack tools, write software that makes data easier to trust, and still make games in Unity.</p>
+              <div className="hero-links">
+                <a className="action action-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+                <a className="action action-secondary" href={`${basePath}/ATV-Resume.pdf`}>Résumé <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
+            <figure className="hero-portrait">
+              <div className="portrait-mat">
+                <Image
+                  src={`${basePath}/images/anthony-torres.webp`}
+                  width={800}
+                  height={800}
+                  alt="Anthony Torres"
+                  preload
+                />
+              </div>
+              <figcaption>Puerto Rico <span>Class of 2029</span></figcaption>
+            </figure>
           </div>
-          <figure className="hero-portrait">
-            <Image
-              src={`${basePath}/images/anthony-torres.webp`}
-              width={800}
-              height={800}
-              alt="Anthony Torres"
-              preload
-            />
-            <Penguin spot="portrait">A penguin snuck into the photo. Two more are hiding on this page.</Penguin>
-            <figcaption>Puerto Rico <span>Class of 2029</span></figcaption>
-          </figure>
         </section>
 
         <section className="container section projects" id="projects" aria-labelledby="projects-title">
-          <div className="section-heading">
-            <h2 id="projects-title">Selected projects</h2>
-            <Penguin spot="projects">Hotdog Mania already has a chicken. I’m holding out for a penguin sequel.</Penguin>
-          </div>
+          <h2 id="projects-title">Selected projects</h2>
           <div className="project-grid">
             {projects.map((project) => (
               <article className={`project-card ${project.theme}`} key={project.name}>
@@ -199,19 +182,21 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section className="container section experience" id="experience" aria-labelledby="experience-title">
-          <h2 id="experience-title">Experience</h2>
-          <div className="experience-list">
-            {experience.map((item) => (
-              <article className="experience-entry" key={item.name}>
-                <div>
-                  <p className="eyebrow">{item.dates}</p>
-                  <h3>{item.name}</h3>
-                  <p className="role">{item.role}</p>
-                </div>
-                <p className="description">{item.description}</p>
-              </article>
-            ))}
+        <section className="experience-band" id="experience" aria-labelledby="experience-title">
+          <div className="container section experience">
+            <h2 id="experience-title">Experience</h2>
+            <div className="experience-list">
+              {experience.map((item) => (
+                <article className="experience-entry" key={item.name}>
+                  <div>
+                    <p className="eyebrow">{item.dates}</p>
+                    <h3>{item.name}</h3>
+                    <p className="role">{item.role}</p>
+                  </div>
+                  <p className="description">{item.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -254,14 +239,13 @@ export default function Portfolio() {
         </section>
       </main>
 
-      <footer className="container site-footer">
-        <p>Anthony Torres</p>
-        <div className="footer-links">
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <p>Anthony Torres</p>
           <nav aria-label="Contact">
             <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
             <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
           </nav>
-          <Penguin spot="footer">I rolled a natural 20 on Stealth. You found me anyway.</Penguin>
         </div>
       </footer>
     </>
