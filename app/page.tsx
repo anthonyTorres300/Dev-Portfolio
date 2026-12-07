@@ -34,7 +34,7 @@ const projects = [
     category: "Robotics research",
     theme: "lidron",
     description:
-      "I became software lead and co-project manager for a student UAV team. My work included LiDAR-based mapping and testing perception software in Gazebo before deployment.",
+      "I went from student researcher to leading a 12-person software team, then became co-project manager and system integrator. I helped validate LiDAR mapping in Gazebo before hardware deployment.",
     tools: "ROS 2 · Gazebo · LiDAR · MAVLink",
     url: "https://github.com/LiDRON7/Autonomous-Systems",
     link: "View team repository",
@@ -44,10 +44,24 @@ const projects = [
 const experience = [
   {
     name: "Collins Aerospace",
-    role: "Digital Technology Co-op",
+    role: "Digital Technology Co-op · PLM Migration & Data Automation",
     dates: "Jun–Dec 2026",
     description:
-      "Wrote Python validation scripts and Oracle SQL queries to audit engineering data during a migration, including whether CAD assemblies still referenced the intended parts and revisions.",
+      "Built Python tooling to validate engineering migration data and wrote Oracle SQL audits to check SolidWorks assembly dependencies. Prepared CSV reports that made validation progress and findings visible to reviewers.",
+  },
+  {
+    name: "ColorStack @ UPRM",
+    role: "Chapter President · Previously Vice President",
+    dates: "2026–Present",
+    description:
+      "Lead the executive board, helped grow the chapter by about 100 members, and founded StackWorks so students can build technical projects together.",
+  },
+  {
+    name: "UPR Mayagüez",
+    role: "Teaching Assistant · Introduction to Programming",
+    dates: "Aug 2025–Present",
+    description:
+      "Design Python assignments and help students debug their work in office hours. I also mentored students in C++, object-oriented programming, and recursion in Advanced Programming.",
   },
   {
     name: "Wovenware",
@@ -55,6 +69,43 @@ const experience = [
     dates: "Jun–Jul 2023",
     description:
       "Contributed to an internal HR application, connecting front-end and back-end features using Vue, Java, Spring, and SQL.",
+  },
+];
+
+const highlights = [
+  {
+    title: "Teaching STEM through game design",
+    category: "GMiS 2026",
+    description:
+      "I co-led a workshop with CAHSI Game Studio for K–12 educators in Albuquerque. We explored how teachers can use video game design to engage students in STEM.",
+    image: "gmis-workshop.webp",
+    width: 850,
+    height: 638,
+    alt: "Workshop team posing together at GMiS 2026",
+    post: "7508590925749624832",
+  },
+  {
+    title: "Leading ColorStack @ UPRM",
+    category: "Student leadership",
+    description:
+      "I shared what I wanted to build as chapter president, including StackWorks, more student events, and new ways for members to take on leadership roles.",
+    image: "colorstack-presidency.webp",
+    width: 850,
+    height: 850,
+    alt: "ColorStack mark with the UPR Mayagüez bulldog",
+    post: "7497956016047755264",
+    artwork: true,
+  },
+  {
+    title: "Designing a Balatro-inspired assignment",
+    category: "Teaching",
+    description:
+      "I worked with a team to turn poker-hand evaluation into a programming assignment for more than 120 students, using game mechanics to teach functions, loops, and data structures.",
+    image: "balatro-assignment.webp",
+    width: 850,
+    height: 1133,
+    alt: "The Balatro assignment development team in a classroom",
+    post: "7397139540307501056",
   },
 ];
 
@@ -68,6 +119,7 @@ export default function Portfolio() {
           <nav aria-label="Main navigation">
             <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
+            <a href="#highlights">Highlights</a>
             <a href="#about">About</a>
           </nav>
         </div>
@@ -87,8 +139,8 @@ export default function Portfolio() {
           <figure className="hero-portrait">
             <Image
               src={`${basePath}/images/anthony-torres.webp`}
-              width={400}
-              height={400}
+              width={800}
+              height={800}
               alt="Anthony Torres"
               preload
             />
@@ -139,11 +191,41 @@ export default function Portfolio() {
           </div>
         </section>
 
+        <section className="container section highlights" id="highlights" aria-labelledby="highlights-title">
+          <h2 id="highlights-title">Highlights</h2>
+          <div className="highlight-grid">
+            {highlights.map((item) => (
+              <article className="highlight-card" key={item.post}>
+                <div className={item.artwork ? "highlight-art highlight-logo" : "highlight-art"}>
+                  <Image
+                    src={`${basePath}/images/${item.image}`}
+                    width={item.width}
+                    height={item.height}
+                    alt={item.alt}
+                  />
+                </div>
+                <div className="highlight-copy">
+                  <p className="eyebrow">{item.category}</p>
+                  <h3>{item.title}</h3>
+                  <p className="description">{item.description}</p>
+                  <a
+                    className="text-link"
+                    href={`https://www.linkedin.com/feed/update/urn:li:activity:${item.post}/`}
+                    aria-label={`Read about ${item.title.toLowerCase()} on LinkedIn`}
+                  >
+                    Read on LinkedIn <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="container section about" id="about" aria-labelledby="about-title">
           <h2 id="about-title">About me</h2>
           <div className="about-copy">
-            <p>I started programming through Unity. At the University of Puerto Rico at Mayagüez, that interest grew into full-stack development and robotics.</p>
-            <p>Outside my own projects, I lead ColorStack @ UPRM and mentor students in C++ and recursion as an advanced programming lab mentor.</p>
+            <p>I got into tech because I wanted to understand how computers and game consoles worked. Unity was my first way to build something myself. At UPR Mayagüez, that interest grew into full-stack development and robotics.</p>
+            <p>Teaching and chapter work give me a chance to share what I learn, whether I’m walking someone through a Python bug or helping a student team get its first project off the ground.</p>
           </div>
         </section>
       </main>

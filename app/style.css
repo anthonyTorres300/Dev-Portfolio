@@ -217,6 +217,37 @@ h3 { font-size: clamp(1.6rem, 3.3vw, 2.7rem); line-height: 1.06; letter-spacing:
 .experience-entry h3 { margin-top: 0.3rem; }
 .role { margin-top: 0.2rem; color: var(--muted); }
 
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+
+.highlight-art { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); }
+.highlight-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
+.highlight-logo { background: #008b00; }
+.highlight-logo img { object-fit: contain; }
+
+.highlight-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: clamp(1.15rem, 2.3vw, 1.6rem);
+}
+
+.highlight-copy h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.1; }
+
 .about {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -243,6 +274,7 @@ h3 { font-size: clamp(1.6rem, 3.3vw, 2.7rem); line-height: 1.06; letter-spacing:
   .hero-portrait { justify-self: start; max-width: 340px; }
   .project-card.hephaestus { display: flex; }
   .hephaestus .project-art { min-height: 9rem; }
+  .highlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .experience-entry, .about { grid-template-columns: 1fr; }
   .about h2 { margin-bottom: 0.25rem; }
 }
@@ -252,4 +284,5 @@ h3 { font-size: clamp(1.6rem, 3.3vw, 2.7rem); line-height: 1.06; letter-spacing:
   .header-inner { flex-wrap: wrap; padding-block: 0.65rem; }
   .hero { padding-block: 2.75rem; }
   .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .highlight-grid { grid-template-columns: minmax(0, 1fr); }
 }
