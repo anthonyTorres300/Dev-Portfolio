@@ -125,13 +125,13 @@ export default function Portfolio() {
         </div>
       </header>
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="hero-band" aria-labelledby="name">
           <div className="container hero">
             <div className="hero-copy">
               <p className="eyebrow">Software engineering student · UPR Mayagüez</p>
               <h1 id="name" aria-label="Anthony Torres">
-                <span className="title-cutout">Anthony</span>{" "}
+                <span className="title-cutout">An<span className="title-letter">t</span>hony</span>{" "}
                 <span className="title-cutout">Torres<span className="title-period" aria-hidden="true">.</span></span>
               </h1>
               <p className="intro">I build full-stack tools, write software that makes data easier to trust, and still make games in Unity.</p>
@@ -156,7 +156,7 @@ export default function Portfolio() {
         </section>
 
         <section className="container section projects" id="projects" aria-labelledby="projects-title">
-          <h2 id="projects-title">Selected projects</h2>
+          <h2 id="projects-title"><span>Selected projects</span></h2>
           <div className="project-grid">
             {projects.map((project) => (
               <article className={`project-card ${project.theme}`} key={project.name}>
@@ -184,7 +184,7 @@ export default function Portfolio() {
 
         <section className="experience-band" id="experience" aria-labelledby="experience-title">
           <div className="container section experience">
-            <h2 id="experience-title">Experience</h2>
+            <h2 id="experience-title"><span>Experience</span></h2>
             <div className="experience-list">
               {experience.map((item) => (
                 <article className="experience-entry" key={item.name}>
@@ -201,7 +201,7 @@ export default function Portfolio() {
         </section>
 
         <section className="container section highlights" id="highlights" aria-labelledby="highlights-title">
-          <h2 id="highlights-title">Highlights</h2>
+          <h2 id="highlights-title"><span>Highlights</span></h2>
           <div className="highlight-grid">
             {highlights.map((item) => (
               <article className="highlight-card" key={item.post}>
@@ -231,7 +231,7 @@ export default function Portfolio() {
         </section>
 
         <section className="container section about" id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About me</h2>
+          <h2 id="about-title"><span>About me</span></h2>
           <div className="about-copy">
             <p>I got into tech because I wanted to understand how computers and game consoles worked. Unity was my first way to build something myself. At UPR Mayagüez, that interest grew into full-stack development and robotics.</p>
             <p>Teaching and chapter work give me a chance to share what I learn, whether I’m walking someone through a Python bug or helping a student team get its first project off the ground.</p>
