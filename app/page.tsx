@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const github = "https://github.com/anthonyTorres300";
@@ -109,6 +110,25 @@ const highlights = [
   },
 ];
 
+function Penguin({
+  spot,
+  children,
+}: {
+  spot: "portrait" | "projects" | "footer";
+  children: ReactNode;
+}) {
+  return (
+    <details className={`penguin penguin--${spot}`} name="portfolio-penguin">
+      <summary aria-label="Reveal a penguin surprise">
+        <span className="penguin-mascot" aria-hidden="true">
+          <span className="penguin-face" />
+        </span>
+      </summary>
+      <p className="penguin-note">{children}</p>
+    </details>
+  );
+}
+
 export default function Portfolio() {
   return (
     <>
@@ -144,12 +164,16 @@ export default function Portfolio() {
               alt="Anthony Torres"
               preload
             />
+            <Penguin spot="portrait">A penguin snuck into the photo. Two more are hiding on this page.</Penguin>
             <figcaption>Puerto Rico <span>Class of 2029</span></figcaption>
           </figure>
         </section>
 
         <section className="container section projects" id="projects" aria-labelledby="projects-title">
-          <h2 id="projects-title">Selected projects</h2>
+          <div className="section-heading">
+            <h2 id="projects-title">Selected projects</h2>
+            <Penguin spot="projects">Hotdog Mania already has a chicken. I’m holding out for a penguin sequel.</Penguin>
+          </div>
           <div className="project-grid">
             {projects.map((project) => (
               <article className={`project-card ${project.theme}`} key={project.name}>
@@ -232,10 +256,13 @@ export default function Portfolio() {
 
       <footer className="container site-footer">
         <p>Anthony Torres</p>
-        <nav aria-label="Contact">
-          <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
-          <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
-        </nav>
+        <div className="footer-links">
+          <nav aria-label="Contact">
+            <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
+            <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+          </nav>
+          <Penguin spot="footer">I rolled a natural 20 on Stealth. You found me anyway.</Penguin>
+        </div>
       </footer>
     </>
   );
