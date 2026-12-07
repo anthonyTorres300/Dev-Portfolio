@@ -3,14 +3,15 @@ import Image from "next/image";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const github = "https://github.com/anthonyTorres300";
 const linkedin = "https://www.linkedin.com/in/anthony-torres300/";
+const landscapingPhoto = "https://commons.wikimedia.org/wiki/File:Mountains_in_central_Puerto_Rico.jpg";
+const gameplayTrailer = "https://www.youtube.com/watch?v=TOBYL2-4yqw";
+const simulationImage = "https://github.com/LiDRON7/Simulation/blob/main/docs/img/hover-field.png";
 
 const projects = [
   {
     name: "Hephaestus",
     category: "Full-stack development",
     theme: "hephaestus",
-    image: "/images/hephaestus.webp",
-    imageSize: 120,
     description:
       "I built an internship tracker that puts applications, deadlines, résumé versions, and follow-ups in one place. Its CSV import lets students review their existing application log before saving it.",
     tools: "Next.js · TypeScript · PostgreSQL · Supabase",
@@ -21,8 +22,6 @@ const projects = [
     name: "Hotdog Mania",
     category: "Game development",
     theme: "hotdog",
-    image: "/images/hotdog-mania.webp",
-    imageSize: 640,
     description:
       "I built the original Unity prototype and developed gameplay, controls, and UI as it grew into a team project. You play as a green chicken collecting hotdogs while dodging hazards.",
     tools: "Unity · C#",
@@ -39,7 +38,7 @@ const projects = [
     url: "https://github.com/LiDRON7/Autonomous-Systems",
     link: "View team repository",
   },
-];
+] as const;
 
 const experience = [
   {
@@ -109,6 +108,68 @@ const highlights = [
   },
 ];
 
+function DashboardPreview() {
+  return (
+    <figure className="project-media dashboard-media">
+      <div className="dashboard-preview">
+        <div className="dashboard-brand">
+          <Image src={`${basePath}/images/hephaestus.webp`} width={25} height={25} alt="" />
+          Hephaestus
+        </div>
+        <div className="dashboard-heading">
+          <strong>Dashboard</strong>
+          <span>Summer 2027</span>
+        </div>
+        <dl className="dashboard-metrics">
+          <div><dt>Submitted</dt><dd>12</dd></div>
+          <div><dt>Interviews</dt><dd>2</dd></div>
+          <div><dt>Offers</dt><dd>1</dd></div>
+        </dl>
+        <div className="dashboard-next">
+          <strong>Up next</strong>
+          <p>Technical interview <span>Jun 12</span></p>
+          <p>Send recruiter follow-up <span>Jun 14</span></p>
+        </div>
+      </div>
+      <figcaption>Dashboard preview with sample data</figcaption>
+    </figure>
+  );
+}
+
+function ProjectMedia({ project }: { project: (typeof projects)[number]["theme"] }) {
+  if (project === "hephaestus") return <DashboardPreview />;
+
+  if (project === "hotdog") {
+    return (
+      <figure className="project-media">
+        <div className="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/TOBYL2-4yqw"
+            title="Hotdog Mania gameplay trailer"
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+        <figcaption><a href={gameplayTrailer}>Watch the gameplay trailer on YouTube</a></figcaption>
+      </figure>
+    );
+  }
+
+  return (
+    <figure className="project-media">
+      <Image
+        src={`${basePath}/images/lidron-gazebo.webp`}
+        width={1280}
+        height={800}
+        alt="LiDRON's Huntsman drone hovering over a landing pad in Gazebo"
+      />
+      <figcaption><a href={simulationImage}>Huntsman hover test · LiDRON Simulation</a></figcaption>
+    </figure>
+  );
+}
+
 export default function Portfolio() {
   return (
     <>
@@ -127,31 +188,26 @@ export default function Portfolio() {
 
       <main id="main" tabIndex={-1}>
         <section className="hero-band" aria-labelledby="name">
+          <div className="hero-landscape" aria-hidden="true">
+            <Image
+              src={`${basePath}/images/cordillera-central.webp`}
+              fill
+              alt=""
+              preload
+              sizes="100vw"
+            />
+          </div>
           <div className="container hero">
             <div className="hero-copy">
               <p className="eyebrow">Software engineering student · UPR Mayagüez</p>
-              <h1 id="name" aria-label="Anthony Torres">
-                <span className="title-cutout">An<span className="title-letter">t</span>hony</span>{" "}
-                <span className="title-cutout">Torres<span className="title-period" aria-hidden="true">.</span></span>
-              </h1>
+              <h1 id="name">Anthony Torres</h1>
               <p className="intro">I build full-stack tools, write software that makes data easier to trust, and still make games in Unity.</p>
               <div className="hero-links">
                 <a className="action action-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
                 <a className="action action-secondary" href={`${basePath}/ATV-Resume.pdf`}>Résumé <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <figure className="hero-portrait">
-              <div className="portrait-mat">
-                <Image
-                  src={`${basePath}/images/anthony-torres.webp`}
-                  width={800}
-                  height={800}
-                  alt="Anthony Torres"
-                  preload
-                />
-              </div>
-              <figcaption>Puerto Rico <span>Class of 2029</span></figcaption>
-            </figure>
+            <p className="landscape-place">Cordillera Central, Puerto Rico</p>
           </div>
         </section>
 
@@ -160,16 +216,7 @@ export default function Portfolio() {
           <div className="project-grid">
             {projects.map((project) => (
               <article className={`project-card ${project.theme}`} key={project.name}>
-                {project.image && (
-                  <div className="project-art">
-                    <Image
-                      src={`${basePath}${project.image}`}
-                      width={project.imageSize}
-                      height={project.imageSize}
-                      alt=""
-                    />
-                  </div>
-                )}
+                <ProjectMedia project={project.theme} />
                 <div className="project-copy">
                   <p className="eyebrow">{project.category}</p>
                   <h3>{project.name}</h3>
@@ -231,11 +278,15 @@ export default function Portfolio() {
         </section>
 
         <section className="container section about" id="about" aria-labelledby="about-title">
-          <h2 id="about-title"><span>About me</span></h2>
           <div className="about-copy">
+            <h2 id="about-title"><span>About me</span></h2>
             <p>I got into tech because I wanted to understand how computers and game consoles worked. Unity was my first way to build something myself. At UPR Mayagüez, that interest grew into full-stack development and robotics.</p>
             <p>Teaching and chapter work give me a chance to share what I learn, whether I’m walking someone through a Python bug or helping a student team get its first project off the ground.</p>
           </div>
+          <figure className="about-portrait">
+            <Image src={`${basePath}/images/anthony-torres.webp`} width={800} height={800} alt="Anthony Torres" />
+            <figcaption>UPR Mayagüez · Class of 2029</figcaption>
+          </figure>
         </section>
       </main>
 
@@ -246,6 +297,12 @@ export default function Portfolio() {
             <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
             <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
           </nav>
+          <p className="media-credit">
+            <a href={landscapingPhoto}>Mountain photograph by Tony Alter</a>
+            {" · "}
+            <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+            {" · Cropped to fit"}
+          </p>
         </div>
       </footer>
     </>
