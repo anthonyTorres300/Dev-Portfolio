@@ -1,8 +1,9 @@
-import './style.css';
+import type { Metadata } from "next";
+import "./style.css";
 
-export const metadata = {
-  title: "Anthony Torres",
-  description: "Software Engineering Portfolio",
+export const metadata: Metadata = {
+  title: "Anthony Torres | Software Engineering Portfolio",
+  description: "Projects and engineering experience from Anthony Torres, a software engineering student at the University of Puerto Rico at Mayagüez.",
 };
 
 export default function RootLayout({
@@ -12,7 +13,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      {/* The metadata export automatically handles your title and favicon */}
       <body>{children}</body>
     </html>
   );

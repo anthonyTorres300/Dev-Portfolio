@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Anthony Torres · Software Engineering Portfolio
 
-## Getting Started
+This Next.js portfolio highlights my projects, experience, and work at the University of Puerto Rico at Mayagüez.
 
-First, run the development server:
+## Development
 
-```bash
+Use Node.js 24 and npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The homepage is in `app/page.tsx` and its styles are in `app/style.css`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## GitHub Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set the repository’s **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The Pages workflow builds on pushes to `main`, then publishes the `out` directory. It reads the base path from GitHub Pages, so it supports both a project URL and a site hosted at the root of a domain.
 
-## Learn More
+To check the static build for the current project URL locally, run:
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+npm run lint
+NEXT_PUBLIC_BASE_PATH=/Dev-Portfolio npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Keep the public résumé at `public/ATV-Resume.pdf` so its URL stays stable.
