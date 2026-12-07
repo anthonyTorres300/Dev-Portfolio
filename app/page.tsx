@@ -3,7 +3,6 @@ import Image from "next/image";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const github = "https://github.com/anthonyTorres300";
 const linkedin = "https://www.linkedin.com/in/anthony-torres300/";
-const landscapingPhoto = "https://commons.wikimedia.org/wiki/File:Mountains_in_central_Puerto_Rico.jpg";
 const gameplayTrailer = "https://www.youtube.com/watch?v=TOBYL2-4yqw";
 const simulationImage = "https://github.com/LiDRON7/Simulation/blob/main/docs/img/hover-field.png";
 
@@ -180,26 +179,17 @@ export default function Portfolio() {
           <nav aria-label="Main navigation">
             <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
-            <a href="#highlights">Highlights</a>
             <a href="#about">About</a>
           </nav>
+          <a className="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
         </div>
       </header>
 
       <main id="main" tabIndex={-1}>
         <section className="hero-band" aria-labelledby="name">
-          <div className="hero-landscape" aria-hidden="true">
-            <Image
-              src={`${basePath}/images/cordillera-central.webp`}
-              fill
-              alt=""
-              preload
-              sizes="100vw"
-            />
-          </div>
           <div className="container hero">
             <div className="hero-copy">
-              <p className="eyebrow">Software engineering student · UPR Mayagüez</p>
+              <p className="eyebrow">Software engineering · UPR Mayagüez</p>
               <h1 id="name">Anthony Torres</h1>
               <p className="intro">I build full-stack tools, write software that makes data easier to trust, and still make games in Unity.</p>
               <div className="hero-links">
@@ -207,7 +197,16 @@ export default function Portfolio() {
                 <a className="action action-secondary" href={`${basePath}/ATV-Resume.pdf`}>Résumé <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <p className="landscape-place">Cordillera Central, Puerto Rico</p>
+            <figure className="hero-portrait">
+              <Image
+                src={`${basePath}/images/anthony-torres.webp`}
+                width={800}
+                height={800}
+                alt="Anthony Torres"
+                preload
+              />
+              <figcaption>Puerto Rico <span>Class of 2029</span></figcaption>
+            </figure>
           </div>
         </section>
 
@@ -236,11 +235,11 @@ export default function Portfolio() {
               {experience.map((item) => (
                 <article className="experience-entry" key={item.name}>
                   <div>
-                    <p className="eyebrow">{item.dates}</p>
                     <h3>{item.name}</h3>
                     <p className="role">{item.role}</p>
                   </div>
                   <p className="description">{item.description}</p>
+                  <p className="experience-date">{item.dates}</p>
                 </article>
               ))}
             </div>
@@ -283,26 +282,17 @@ export default function Portfolio() {
             <p>I got into tech because I wanted to understand how computers and game consoles worked. Unity was my first way to build something myself. At UPR Mayagüez, that interest grew into full-stack development and robotics.</p>
             <p>Teaching and chapter work give me a chance to share what I learn, whether I’m walking someone through a Python bug or helping a student team get its first project off the ground.</p>
           </div>
-          <figure className="about-portrait">
-            <Image src={`${basePath}/images/anthony-torres.webp`} width={800} height={800} alt="Anthony Torres" />
-            <figcaption>UPR Mayagüez · Class of 2029</figcaption>
-          </figure>
+          <p className="about-school">B.S. Software Engineering <span>University of Puerto Rico at Mayagüez · Class of 2029</span></p>
         </section>
       </main>
 
-      <footer className="site-footer">
+      <footer className="site-footer" id="contact" aria-labelledby="contact-title">
         <div className="container footer-inner">
-          <p>Anthony Torres</p>
+          <h2 id="contact-title">Let&apos;s connect.</h2>
           <nav aria-label="Contact">
             <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
             <a href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
           </nav>
-          <p className="media-credit">
-            <a href={landscapingPhoto}>Mountain photograph by Tony Alter</a>
-            {" · "}
-            <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
-            {" · Cropped to fit"}
-          </p>
         </div>
       </footer>
     </>
