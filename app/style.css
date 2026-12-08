@@ -380,12 +380,19 @@ h2 > span {
 }
 
 .hotdog .project-art {
-  height: 12rem;
+  position: relative;
+  height: clamp(12rem, 28vw, 16rem);
   border-bottom: 3px solid var(--ink);
   background: radial-gradient(circle, #ffffff35 1px, transparent 1.2px) 0 0 / 6px 6px, var(--ink);
 }
 
-.hotdog .project-art img { width: 100%; height: 100%; object-fit: contain; }
+.hotdog .project-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .project-copy, .highlight-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.64rem; padding: clamp(1.18rem, 3.25vw, 2.2rem); }
 .description, .tools { color: var(--muted); }
 .description { max-width: 43rem; }
