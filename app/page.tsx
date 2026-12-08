@@ -131,6 +131,9 @@ export default function Portfolio() {
             <a href="#experience">Experience</a>
             <a href="#highlights">Highlights</a>
             <a href="#about">About</a>
+            <a className="app-link" href="https://hephaestus-tracker.vercel.app/">
+              Hephaestus <span aria-hidden="true">↗</span>
+            </a>
           </nav>
         </div>
       </header>

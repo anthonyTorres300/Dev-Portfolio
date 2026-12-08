@@ -103,6 +103,9 @@ nav a::before {
 
 nav a:is(:hover, :focus-visible) { --tab-color: var(--flare); }
 
+.app-link { --tab-color: var(--blue); }
+.app-link:is(:hover, :focus-visible) { color: var(--ink); }
+
 body:has(#projects:target) nav a[href="#projects"],
 body:has(#skills:target) nav a[href="#skills"],
 body:has(#experience:target) nav a[href="#experience"],
@@ -559,4 +562,8 @@ h2 > span {
   .hero { padding-block: 2.8rem 3.5rem; }
   h1 { font-size: clamp(2.75rem, 11.5vw, 4.25rem); }
   .project-grid, .highlight-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 400px) {
+  [id] { scroll-margin-block: 8.5rem; }
 }
