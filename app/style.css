@@ -101,10 +101,9 @@ nav a::before {
   content: "";
 }
 
-nav a:is(:hover, :focus-visible) { --tab-color: var(--flare); }
+nav a:is(:hover, :focus-visible) { --tab-color: var(--flare); --tab-scale: 1; color: var(--ink); }
 
-.app-link { --tab-color: var(--blue); }
-.app-link:is(:hover, :focus-visible) { color: var(--ink); }
+.app-link { --tab-color: var(--blue); --tab-scale: 1; }
 
 body:has(#projects:target) nav a[href="#projects"],
 body:has(#skills:target) nav a[href="#skills"],
@@ -112,6 +111,7 @@ body:has(#experience:target) nav a[href="#experience"],
 body:has(#highlights:target) nav a[href="#highlights"],
 body:has(#about:target) nav a[href="#about"] {
   --tab-color: var(--flare);
+  --tab-scale: 1;
   color: var(--ink);
 }
 
@@ -501,46 +501,112 @@ h2 > span {
 :is(.project-card, .highlight-card):focus-within { box-shadow: 0.34rem 0.39rem 0 var(--blue); }
 
 @media (prefers-reduced-motion: no-preference) {
-  nav a::before { transition: background-color 100ms ease-out; }
-  .hero .eyebrow, .hero .intro, .hero-links { animation: card-in 300ms 140ms ease-out both; }
-  .title-cutout { animation: title-in 340ms cubic-bezier(0.16, 1, 0.35, 1) both; }
-  .title-cutout + .title-cutout { animation-delay: 72ms; }
-  .hero-portrait { animation: card-in 420ms 70ms ease-out both; }
-  .action { transition: background-color 110ms ease-out, color 110ms ease-out, translate 140ms ease-out; }
-  .action:is(:hover, :focus-visible) { translate: 2px -3px; }
-  .text-link span { transition: translate 120ms ease-out; }
-  .text-link:is(:hover, :focus-visible) span { translate: 3px -3px; }
-  section:target h2 > span { animation: tab-in 310ms cubic-bezier(0.16, 1, 0.35, 1) both; }
+  :root { --motion-out: cubic-bezier(0.16, 1, 0.35, 1); scroll-behavior: smooth; }
+
+  nav a::before {
+    scale: var(--tab-scale, 0.82 0.8);
+    transform-origin: left center;
+    transition: background-color 120ms ease-out, scale 230ms var(--motion-out);
+  }
+
+  .hero-band::before { animation: panel-in 540ms var(--motion-out) backwards; }
+  .hero-band::after { animation: texture-in 560ms 65ms var(--motion-out) backwards; }
+  .hero .eyebrow { animation: tab-in 420ms 80ms var(--motion-out) backwards; }
+  .title-cutout { animation: title-in 520ms 105ms var(--motion-out) backwards; }
+  .title-cutout + .title-cutout { animation-delay: 190ms; }
+  .hero .intro { animation: card-in 450ms 240ms var(--motion-out) backwards; }
+  .hero-links { animation: card-in 450ms 300ms var(--motion-out) backwards; }
+  .hero-portrait { animation: portrait-in 640ms 130ms var(--motion-out) backwards; }
+
+  .action { transition: background-color 130ms ease-out, color 130ms ease-out, translate 220ms var(--motion-out); }
+  .action:is(:hover, :focus-visible) { translate: 3px -4px; }
+  .action:active { translate: 1px 2px; }
+  :is(.action, .text-link) span { transition: translate 220ms var(--motion-out); }
+  :is(.action, .text-link):is(:hover, :focus-visible) span { translate: 4px -3px; }
+  .action-primary:is(:hover, :focus-visible) span { translate: 0 4px; }
+
+  .project-card, .highlight-card {
+    transition: transform 250ms var(--motion-out), box-shadow 220ms ease-out, border-color 180ms ease-out;
+  }
+
+  .project-art, .highlight-art { position: relative; }
+  .project-art::after, .highlight-art::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(116deg, transparent 40%, #8db9ff48 50%, transparent 60%);
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+  }
+
+  :is(.project-card, .highlight-card):focus-within { border-color: var(--flare); }
+  :is(.project-card, .highlight-card):has(:focus-visible) :is(.project-art, .highlight-art)::after {
+    animation: art-sweep 540ms ease-out;
+  }
 
   @media (hover: hover) and (pointer: fine) {
-    .project-card, .highlight-card { transition: transform 150ms ease-out, box-shadow 150ms ease-out; }
-    .project-art img, .highlight-art img { transition: scale 230ms ease-out; }
-    .project-card:hover, .highlight-card:hover { transform: translateY(-4px) rotate(-0.45deg); box-shadow: 0.46rem 0.5rem 0 var(--blue); }
-    .project-card:hover img, .highlight-card:hover img { scale: 1.045; }
+    :is(.project-card, .highlight-card):hover {
+      transform: translateY(-6px) rotate(-0.5deg);
+      box-shadow: 0.52rem 0.58rem 0 var(--blue);
+      border-color: var(--flare);
+    }
+
+    :is(.project-card, .highlight-card):hover :is(.project-art, .highlight-art)::after {
+      animation: art-sweep 540ms ease-out;
+    }
+
+    .hephaestus .project-art img { transition: rotate 360ms var(--motion-out), scale 360ms var(--motion-out); }
+    .hephaestus:hover .project-art img { rotate: 9deg; scale: 1.08; }
   }
 
-  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 80%) {
-    .project-card, .highlight-card, .experience-entry {
-      animation: card-in 1ms linear both;
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 85%) {
+    :is(.project-card, .highlight-card, .experience-entry, .skill-group, .about-copy):not(:focus-within) {
+      animation: card-in 1ms var(--motion-out) both;
       animation-timeline: view();
-      animation-range: entry 0% entry 80%;
+      animation-range: entry 0% entry 85%;
+    }
+
+    .section h2 > span {
+      animation: tab-in 1ms var(--motion-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
     }
   }
-}
 
-@keyframes title-in {
-  from { opacity: 0.65; translate: -22px 6px; rotate: -3deg; }
-  to { opacity: 1; translate: 0 0; rotate: 0deg; }
-}
+  section:target h2 > span { animation: tab-in 430ms var(--motion-out) backwards; }
 
-@keyframes tab-in {
-  from { opacity: 0.6; translate: -14px 5px; scale: 0.94; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
-}
+  @keyframes panel-in {
+    from { translate: 14% 0; }
+  }
 
-@keyframes card-in {
-  from { opacity: 0.8; translate: 0 12px; }
-  to { opacity: 1; translate: 0 0; }
+  @keyframes texture-in {
+    from { opacity: 0; translate: -8% 0; }
+  }
+
+  @keyframes title-in {
+    from { opacity: 0.48; translate: -28px 8px; rotate: -6deg; }
+    68% { opacity: 1; translate: 4px -1px; rotate: 1deg; }
+  }
+
+  @keyframes portrait-in {
+    from { opacity: 0.5; translate: 18px 17px; rotate: 6deg; scale: 0.94; }
+    75% { opacity: 1; translate: -2px -2px; rotate: -1deg; scale: 1.01; }
+  }
+
+  @keyframes tab-in {
+    from { opacity: 0.55; translate: -15px 6px; scale: 0.92; }
+    75% { opacity: 1; translate: 2px 0; scale: 1.015; }
+  }
+
+  @keyframes card-in {
+    from { opacity: 0.72; translate: 0 18px; }
+  }
+
+  @keyframes art-sweep {
+    from { opacity: 1; translate: -100% 0; }
+    60% { opacity: 1; }
+    to { opacity: 0; translate: 100% 0; }
+  }
 }
 
 @media (max-width: 880px) {
