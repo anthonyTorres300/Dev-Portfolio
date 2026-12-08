@@ -41,6 +41,15 @@ const projects = [
   },
 ];
 
+const skills = [
+  { area: "Languages", tools: "Python, Java, C++, C#, TypeScript, JavaScript, SQL, MATLAB, HTML & CSS" },
+  { area: "Web & APIs", tools: "React, Next.js, Vue.js, Spring Boot, REST API design, Supabase" },
+  { area: "Data & Automation", tools: "PostgreSQL, Oracle SQL, data pipelines, migration validation, Ignition" },
+  { area: "Dev Tools & Testing", tools: "Git, GitHub, GitHub Actions, Docker, Google Cloud, pytest, JUnit" },
+  { area: "Robotics & Games", tools: "ROS 2, Gazebo SITL, MAVLink, Raspberry Pi, LiDAR SLAM, sensor fusion, Unity" },
+  { area: "Leadership & Teaching", tools: "Systems thinking, technical leadership, mentoring, Agile/Scrum, SAFe PI planning" },
+];
+
 const experience = [
   {
     name: "Collins Aerospace",
@@ -118,6 +127,7 @@ export default function Portfolio() {
           <a className="wordmark" href="#main">Anthony Torres<span aria-hidden="true">.</span></a>
           <nav aria-label="Main navigation">
             <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#highlights">Highlights</a>
             <a href="#about">About</a>
@@ -182,6 +192,18 @@ export default function Portfolio() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="container section skills" id="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title"><span>Skills</span></h2>
+          <dl className="skills-grid">
+            {skills.map(({ area, tools }) => (
+              <div className="skill-group" key={area}>
+                <dt>{area}</dt>
+                <dd>{tools}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className="experience-band" id="experience" aria-labelledby="experience-title">
