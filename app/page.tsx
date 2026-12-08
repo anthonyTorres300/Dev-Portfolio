@@ -33,11 +33,11 @@ const projects = [
     name: "LiDRON",
     category: "Robotics research",
     theme: "lidron",
+    image: "/images/lidron-logo.webp",
+    imageSize: 200,
     description:
       "I went from student researcher to leading a 12-person software team, then became co-project manager and system integrator. I helped validate LiDAR mapping in Gazebo before hardware deployment.",
     tools: "ROS 2 · Gazebo · LiDAR · MAVLink",
-    url: "https://github.com/LiDRON7/Autonomous-Systems",
-    link: "View team repository",
   },
 ];
 
@@ -175,7 +175,9 @@ export default function Portfolio() {
                   <h3>{project.name}</h3>
                   <p className="description">{project.description}</p>
                   <p className="tools">{project.tools}</p>
-                  <a className="text-link" href={project.url}>{project.link} <span aria-hidden="true">↗</span></a>
+                  {project.url && (
+                    <a className="text-link" href={project.url}>{project.link} <span aria-hidden="true">↗</span></a>
+                  )}
                 </div>
               </article>
             ))}

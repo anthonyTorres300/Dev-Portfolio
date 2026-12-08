@@ -353,6 +353,14 @@ h2 > span {
 
 .project-art { display: grid; place-items: center; overflow: hidden; min-height: 10rem; }
 
+.lidron .project-art {
+  height: 12rem;
+  border-bottom: 3px solid var(--ink);
+  background: #000;
+}
+
+.lidron .project-art img { width: 10rem; height: auto; }
+
 .hephaestus .project-art {
   min-height: 15rem;
   background: repeating-linear-gradient(138deg, #1b3c99 0 16px, #284fb6 16px 32px);
